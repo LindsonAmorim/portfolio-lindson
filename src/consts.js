@@ -31,7 +31,7 @@ export const PROJECTS = {
 export const SOCIALS = [
   { 
     NAME: "twitter-x",
-    HREF: "https://twitter.com/LindsonAllves",
+    HREF: "https://x.com/lindson061",
   },
   { 
     NAME: "github",
