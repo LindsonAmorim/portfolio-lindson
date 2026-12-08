@@ -4,7 +4,9 @@ import Container from "@components/Container.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import ArrowCard from "@components/ArrowCard.astro";
 import Link from "@components/Link.astro";
-import { dateRange } from "@lib/utils";
+import WorkTimeline from "@components/WorkTimeline.astro";
+import { getProjects } from "@lib/projects";
+import { getWorkTimeline } from "@lib/work";
 import { SITE, HOME, SOCIALS } from "../consts";
 
 const blog = (await getCollection("blog"))
@@ -12,41 +14,32 @@ const blog = (await getCollection("blog"))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
 
-const projects = (await getCollection("projects"))
-  .filter((project) => !project.data.draft)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+const { company, personal } = await getProjects();
+const projects = [
+  ...company.slice(0, SITE.NUM_COMPANY_PROJECTS_ON_HOMEPAGE),
+  ...personal.slice(0, SITE.NUM_PERSONAL_PROJECTS_ON_HOMEPAGE),
+];
 
-const allwork = (await getCollection("work"))
-  .sort(
-    (a, b) =>
-      typeof a.data.dateEnd === "string" && typeof b.data.dateEnd !== "string"
-  )
-  .slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
-
-const work = await Promise.all(
-  allwork.map(async (item) => {
-    const { Content } = await item.render();
-    console.log(Content);
-    return { ...item, Content };
-  })
-);
+const work = (await getWorkTimeline()).slice(0, SITE.NUM_WORKS_ON_HOMEPAGE);
 ---
 
 <PageLayout title={HOME.TITLE} description={HOME.DESCRIPTION}>
   <Container>
     <h4 class="animate font-semibold text-black dark:text-white">
-      Olá, Lindson Amorim <span class="text-xl">👋🏻</span>
+      Olá, eu sou Lindson Amorim <span class="text-xl">👋🏻</span>
     </h4>
     <div class="space-y-16">
       <section>
         <article class="space-y-4">
           <p class="animate">
-            Sou um desenvolvedor Full Stack apaixonado por tecnologia e
-            inovação. Com experiência em desenvolvimento web e mobile, gosto de
-            transformar ideias em soluções simples e impactante. Trabalho tanto
-            no frontend, criando interfaces intuitivas e responsivas, quanto no
-            backend, garantindo que tudo funcione de forma eficiente e segura.
+            Sou CTO e sócio da ZL Tecnologia e desenvolvedor Full Stack. Cuido
+            de múltiplos projetos, demandas e prazos, gerencio outros dois
+            desenvolvedores e continuo programando no dia a dia.
+          </p>
+          <p class="animate">
+            Trabalho com PHP, React, Node.js, microsserviços, MySQL, PostgreSQL
+            e DevOps, do frontend ao backend. Também crio automações e agentes
+            de IA para transformar ideias em soluções simples e impactantes.
           </p>
           <p class="animate">
             Sempre em busca de novos desafios, estou constantemente aprendendo e
@@ -60,28 +53,11 @@ const work = await Promise.all(
       <section class="animate space-y-6">
         <div class="flex flex-wrap gap-y-2 items-center justify-between">
           <h5 class="font-semibold text-black dark:text-white">
-            Work Experience
+            Experiência
           </h5>
           <Link href="/work"> Ver + </Link>
         </div>
-        <ul class="flex flex-col space-y-4">
-          {
-            work.map((entry) => (
-              <li>
-                <div class="text-sm opacity-75">
-                  {dateRange(entry.data.dateStart, entry.data.dateEnd)}
-                </div>
-                <div class="font-semibold text-black dark:text-white">
-                  {entry.data.company}
-                </div>
-                <div class="text-sm opacity-75">{entry.data.role}</div>
-                <article>
-                  <entry.Content />
-                </article>
-              </li>
-            ))
-          }
-        </ul>
+        <WorkTimeline companies={work} compact />
       </section>
 
       <section class="animate space-y-6">
@@ -105,7 +81,7 @@ const work = await Promise.all(
       <section class="animate space-y-6">
         <div class="flex flex-wrap gap-y-2 items-center justify-between">
           <h5 class="font-semibold text-black dark:text-white">
-            Projetos recentes
+            Projetos
           </h5>
           <Link href="/projects"> Ver +</Link>
         </div>

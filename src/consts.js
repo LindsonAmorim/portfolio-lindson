@@ -4,27 +4,28 @@ export const SITE = {
   EMAIL: "lindsonamorin.c@gmail.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
   NUM_WORKS_ON_HOMEPAGE: 2,
-  NUM_PROJECTS_ON_HOMEPAGE: 3,
+  NUM_COMPANY_PROJECTS_ON_HOMEPAGE: 4,
+  NUM_PERSONAL_PROJECTS_ON_HOMEPAGE: 2,
 };
 
 export const HOME = {
   TITLE: "Home",
-  DESCRIPTION: "Meu site minimalista e simples, onde compatilho minha carreira e conhecimentos na area de tecnologia.",
+  DESCRIPTION: "Meu site minimalista e simples, onde compartilho minha carreira e conhecimentos na área de tecnologia.",
 };
 
 export const BLOG = {
   TITLE: "Blog",
-  DESCRIPTION: "Meu blog compatilho minhas experiencias, criticas, novidades dentre outros assuntos.",
+  DESCRIPTION: "No meu blog compartilho experiências, críticas, novidades e outros assuntos.",
 };
 
 export const WORK = {
-  TITLE: "Work",
-  DESCRIPTION: "Compatilho minha experientes em empresas onde atuei.",
+  TITLE: "Experiência",
+  DESCRIPTION: "Minha trajetória profissional e as empresas onde atuei.",
 };
 
 export const PROJECTS = {
-  TITLE: "Projects",
-  DESCRIPTION: "Compatilho meus projetos durante a minha jornada.",
+  TITLE: "Projetos",
+  DESCRIPTION: "Projetos que desenvolvi durante a minha jornada.",
 };
 
 export const SOCIALS = [
@@ -34,7 +35,7 @@ export const SOCIALS = [
   },
   { 
     NAME: "github",
-    HREF: "https://github.com/LindsonCardoso"
+    HREF: "https://github.com/LindsonAmorim"
   },
   { 
     NAME: "linkedin",

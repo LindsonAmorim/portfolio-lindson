@@ -20,7 +20,7 @@ body {
   @apply font-sans antialiased;
   @apply flex flex-col;
   @apply bg-stone-100 dark:bg-stone-900;
-  @apply text-black/50 dark:text-white/75;
+  @apply text-black/65 dark:text-white/75;
 }
 
 header {
@@ -62,6 +62,12 @@ article {
 
 .animate.show {
   @apply opacity-100 translate-y-0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate {
+    @apply opacity-100 translate-y-0 transition-none;
+  }
 }
 
 html #back-to-top {

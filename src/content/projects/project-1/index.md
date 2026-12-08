@@ -1,30 +1,15 @@
 ---
 title: "Tesla App"
-description: "App de demostração dos carros da tesla."
-date: "Mar 18 2024"
-demoURL: ""
-repoURL: ""
+description: "App de demonstração dos carros da Tesla e dos foguetes da SpaceX."
+date: "Apr 5 2021"
+stack: ["React Native", "JavaScript", "React Navigation", "Styled Components"]
+demoURL: "https://youtu.be/-b18ZWJr9Kc"
+demoLabel: "vídeo"
+repoURL: "https://github.com/LindsonAmorim/Tesla_SpaceX_app"
 ---
 
-![Astro Sphere Lighthouse Score](/68747470733a2f2f696d672e796f75747562652e636f6d2f76692f2d6231385a574a72394b632f6d617872657364656661756c742e6a7067.jpg)
+![Tela do app mostrando o Model S](./capa.jpg)
 
-Projeto desenvolvimento com React Native, Responsivo, com a finalidade de demonstrar os carros da Tesla.
+Versão nativa, para celular, do site da Tesla e da SpaceX, feita para estudo.
 
-Esse foi um dos meus primeiros projetos com React Native, onde eu aprendi muito sobre a linguagem e como funciona.
-
-
-## 📋 Features
-
-- ✅ Responsive
-- ✅ Accessible
-- ✅ Minimal style
-- ✅ Light/Dark Theme
-- ✅ Animated UI
-
-## 📄 Configuration
-
-The blog posts on the demo serve as the documentation and configuration.
-
-## 🏛️ License
-
-MIT
+Esse foi um dos meus primeiros projetos com React Native, onde aprendi muito sobre a tecnologia e como ela funciona.

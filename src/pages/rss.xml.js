@@ -7,7 +7,7 @@ export async function GET(context) {
   .filter(post => !post.data.draft);
 
   const projects = (await getCollection("projects"))
-    .filter(project => !project.data.draft);
+    .filter(project => !project.data.draft && project.data.date);
 
   const items = [...blog, ...projects]
     .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
