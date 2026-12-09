@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwind from "@astrojs/tailwind";
 
 export default defineConfig({
-  site: "https://github.com/LindsonCardoso/LindsonCardoso.github.io",
+  site: "https://lindsonamorim.vercel.app",
   integrations: [mdx(), sitemap(), tailwind()],
   srcDir: "./src",
   outDir: "./dist",
